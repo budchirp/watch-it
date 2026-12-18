@@ -39,7 +39,7 @@ export const WatchRoom: React.FC<WatchRoomProps> = ({ session, onSignOut }): Rea
   return (
     <main
       ref={roomRef}
-      className='flex h-dvh w-full flex-col overflow-hidden bg-surface-primary lg:flex-row'
+      className='flex h-dvh w-full flex-col overflow-hidden bg-surface-primary wide:flex-row'
     >
       <StreamPlayer
         videoRef={stream.videoRef}
@@ -54,7 +54,7 @@ export const WatchRoom: React.FC<WatchRoomProps> = ({ session, onSignOut }): Rea
 
       <aside
         className={cn(
-          'order-2 min-h-0 flex-1 flex-col border-t border-outline bg-surface-primary lg:h-full lg:w-[380px] lg:flex-none lg:border-t-0 lg:border-l xl:w-[420px]',
+          'order-2 min-h-0 flex-1 flex-col border-t border-outline bg-surface-primary wide:h-full wide:w-[clamp(260px,32vw,420px)] wide:flex-none wide:border-t-0 wide:border-l',
           chatOpen ? 'flex' : 'hidden'
         )}
       >

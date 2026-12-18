@@ -3,6 +3,12 @@
 
 @source "../node_modules/@trash-kit/ui";
 
+@custom-variant wide {
+  @media (orientation: landscape) and (min-width: 560px), (min-width: 640px) {
+    @slot;
+  }
+}
+
 @theme {
   --font-main: "Google Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 

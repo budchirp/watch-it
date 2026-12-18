@@ -28,7 +28,7 @@ export const StreamPlayer: React.FC<StreamPlayerProps> = ({
   onReconnect
 }): React.ReactNode => {
   return (
-    <section className='order-1 min-h-0 w-full flex-1 shrink-0 overflow-hidden bg-black lg:h-full lg:min-w-0'>
+    <section className='order-1 min-h-0 w-full flex-1 shrink-0 overflow-hidden bg-black wide:h-full wide:w-auto wide:min-w-0'>
       <div className='relative size-full'>
         <video
           ref={videoRef}
