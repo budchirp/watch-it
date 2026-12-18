@@ -18,7 +18,7 @@ export const ChatMessageItem: React.FC<ChatMessageItemProps> = ({
       {self ? 'Sen' : message.username}
     </Text>
 
-    <Box color={self ? "accent" : "secondary"} className='max-w-[85%] w-min leading-relaxed'>
+    <Box color={self ? "accent" : "secondary"} className='max-w-[85%] w-fit leading-relaxed'>
       <BoxContent className='px-3 py-1.5'>
         <Text className='wrap-break-word'>
           {message.content}
