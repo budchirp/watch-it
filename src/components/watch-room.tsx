@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react'
 import { cn } from '@trash-kit/ui'
 
 import { useChat } from '../hooks/use-chat'
+import { useFullscreen } from '../hooks/use-fullscreen'
 import { useLiveStream } from '../hooks/use-live-stream'
 import type { Session } from '../lib/session'
 
@@ -17,6 +18,7 @@ interface WatchRoomProps {
 
 export const WatchRoom: React.FC<WatchRoomProps> = ({ session, onSignOut }): React.ReactNode => {
   const [chatOpen, setChatOpen] = useState(true)
+  const { ref: roomRef, isFullscreen, toggleFullscreen } = useFullscreen<HTMLElement>()
   const unauthorizedHandledRef = useRef(false)
 
   const handleUnauthorized = useCallback((): void => {
@@ -35,13 +37,18 @@ export const WatchRoom: React.FC<WatchRoomProps> = ({ session, onSignOut }): Rea
   })
 
   return (
-    <main className='flex h-dvh w-full flex-col overflow-hidden bg-surface-primary lg:flex-row'>
+    <main
+      ref={roomRef}
+      className='flex h-dvh w-full flex-col overflow-hidden bg-surface-primary lg:flex-row'
+    >
       <StreamPlayer
         videoRef={stream.videoRef}
         status={stream.status}
         error={stream.error}
         chatOpen={chatOpen}
+        isFullscreen={isFullscreen}
         onToggleChat={() => setChatOpen((open) => !open)}
+        onToggleFullscreen={toggleFullscreen}
         onReconnect={stream.reconnect}
       />
 

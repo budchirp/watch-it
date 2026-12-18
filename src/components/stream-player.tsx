@@ -2,7 +2,6 @@ import type React from 'react'
 import type { RefObject } from 'react'
 
 import type { StreamStatus } from '../hooks/use-live-stream'
-import { useFullscreen } from '../hooks/use-fullscreen'
 
 import { PlayerControls } from './player-controls'
 import { PlayerStatus } from './player-status'
@@ -12,7 +11,9 @@ interface StreamPlayerProps {
   status: StreamStatus
   error: string
   chatOpen: boolean
+  isFullscreen: boolean
   onToggleChat: () => void
+  onToggleFullscreen: () => void
   onReconnect: () => void
 }
 
@@ -21,16 +22,13 @@ export const StreamPlayer: React.FC<StreamPlayerProps> = ({
   status,
   error,
   chatOpen,
+  isFullscreen,
   onToggleChat,
+  onToggleFullscreen,
   onReconnect
 }): React.ReactNode => {
-  const { ref, isFullscreen, toggleFullscreen } = useFullscreen<HTMLElement>()
-
   return (
-    <section
-      ref={ref}
-      className='order-1 min-h-0 w-full flex-1 shrink-0 overflow-hidden bg-black lg:h-full lg:min-w-0'
-    >
+    <section className='order-1 min-h-0 w-full flex-1 shrink-0 overflow-hidden bg-black lg:h-full lg:min-w-0'>
       <div className='relative size-full'>
         <video
           ref={videoRef}
@@ -44,7 +42,7 @@ export const StreamPlayer: React.FC<StreamPlayerProps> = ({
         <PlayerControls
           isFullscreen={isFullscreen}
           chatOpen={chatOpen}
-          onToggleFullscreen={toggleFullscreen}
+          onToggleFullscreen={onToggleFullscreen}
           onToggleChat={onToggleChat}
         />
 
