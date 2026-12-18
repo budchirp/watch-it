@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { WS_URL } from '../lib/config'
+import { config } from '../lib/config'
 
 export type ChatStatus = 'connecting' | 'open' | 'closed'
 
@@ -88,7 +88,7 @@ export const useChat = ({ token, onUnauthorized }: UseChatOptions) => {
       setStatus('connecting')
       setError('')
 
-      const socket = new WebSocket(`${WS_URL}?token=${encodeURIComponent(token)}`)
+      const socket = new WebSocket(`${config.wsUrl}?token=${encodeURIComponent(token)}`)
       socketRef.current = socket
 
       socket.onopen = () => {

@@ -4,7 +4,7 @@
 @source "../node_modules/@trash-kit/ui";
 
 @theme {
-  --font-main: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-main: "Google Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --color-accent-50: oklch(0.98 0.016 73.684);
   --color-accent-100: oklch(0.954 0.038 75.164);
@@ -80,6 +80,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

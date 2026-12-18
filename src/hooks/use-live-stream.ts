@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { API_URL, STREAM_URL } from '../lib/config'
+import { config } from '../lib/config'
 
 export type StreamStatus = 'connecting' | 'live' | 'offline' | 'error'
 
@@ -75,7 +75,7 @@ export const useLiveStream = ({ token, onUnauthorized }: UseLiveStreamOptions) =
       setError('')
 
       try {
-        const keyResponse = await fetch(`${API_URL}/stream-key`, {
+        const keyResponse = await fetch(`${config.apiUrl}/stream-key`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}` },
           signal: controller.signal
@@ -148,7 +148,7 @@ export const useLiveStream = ({ token, onUnauthorized }: UseLiveStreamOptions) =
 
         if (cancelled || !peer.localDescription) return
 
-        const whepResponse = await fetch(STREAM_URL, {
+        const whepResponse = await fetch(config.streamUrl, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/sdp',
@@ -178,7 +178,7 @@ export const useLiveStream = ({ token, onUnauthorized }: UseLiveStreamOptions) =
 
         const location = whepResponse.headers.get('location')
         if (location) {
-          sessionUrl = new URL(location, STREAM_URL).toString()
+          sessionUrl = new URL(location, config.streamUrl).toString()
         }
 
         const answerSdp = await whepResponse.text()

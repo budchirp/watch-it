@@ -1,9 +1,9 @@
 import type React from 'react'
 import { useState } from 'react'
 
-import { Alert, Button, Input, Text } from '@trash-kit/ui'
+import { Alert, Button, Input } from '@trash-kit/ui'
 
-import { API_URL } from '../lib/config'
+import { config } from '../lib/config'
 import type { Session } from '../lib/session'
 
 interface LoginScreenProps {
@@ -36,7 +36,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onSignedIn }): React.R
     setLoading(true)
 
     try {
-      const response = await fetch(`${API_URL}/login`, {
+      const response = await fetch(`${config.apiUrl}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: username.trim(), password })
